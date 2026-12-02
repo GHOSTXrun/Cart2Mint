@@ -1,7 +1,7 @@
 export const project = {
-  ticker: '$CART',
-  mint: '89rMewGqoFhV52QEvm3k5FXSeV4qDMCLSPmF2dscpump',
-  xUrl: 'https://x.com/CRG01Arcade',
+  ticker: import.meta.env?.VITE_CART2MINT_TICKER?.trim() || 'Cart2Mint',
+  mint: import.meta.env?.VITE_CART2MINT_MINT?.trim() || '',
+  xUrl: import.meta.env?.VITE_CART2MINT_X_URL?.trim() || '',
 };
 
 export const editions = {
