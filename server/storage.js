@@ -118,7 +118,11 @@ function openSupabase({ supabaseUrl, supabaseKey }) {
       headers: { ...headers, ...(prefer && { Prefer: prefer }), ...(type && { 'Content-Type': type }) },
       signal: AbortSignal.timeout(12000),
     });
-    if (!response.ok && !allow?.includes(response.status)) throw new Error('CARTRIDGE storage could not complete the request.');
+    if (!response.ok && !allow?.includes(response.status)) {
+      const resource = path.split('?')[0].split('/').slice(0, 3).join('/');
+      console.warn('Supabase storage request failed', { resource, status: response.status });
+      throw new Error('CARTRIDGE storage could not complete the request.');
+    }
     return response;
   }
   function rest(table, query) {
