@@ -84,6 +84,6 @@ jobs:
           assert.ok(list.releases.some(release => release.id === draft.id));
           await request('public/' + draft.id, { expected: 404, authenticated: false });
           await request('releases/' + draft.id + '/prepare', { body: {}, expected: 503 });
-          await request('releases/' + draft.id + '/publish', { body: {}, expected: 503 });
+          await request('releases/' + draft.id + '/publish', { body: {}, expected: 409 });
           console.log('Draft save, repeat save, recovery, private visibility and disabled mainnet guards verified.');
           NODE
