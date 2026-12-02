@@ -38,7 +38,7 @@ const faceOutline = [
 const windowOutline = [[0.73, 0.99], [0.90, 1.12], [1.61, 1.12], [1.86, 0.89], [1.86, -0.73], [1.63, -0.97], [0.73, -0.97]];
 const boardOutline = [[-1.98, 1.15], [-1.76, 1.36], [1.77, 1.36], [1.96, 1.16], [1.96, -0.83], [1.57, -1.37], [-1.58, -1.37], [-1.98, -0.91]];
 const screwSites = [[-1.76, 1.15], [1.76, 1.15], [-1.72, -1.02], [1.72, -1.02]];
-const genesisFinish = { shell: 0xcfc3a8, rear: 0x52534e, accent: 0xcf552e };
+const genesisFinish = { shell: 0xf15c45, rear: 0x2c1948, accent: 0xffbc93 };
 
 function roundProfile(path, points, trim) {
   points.forEach(([x, y], index) => {
@@ -272,7 +272,7 @@ export function createCartridge() {
       color: 0xa19d80, metalness: 0.05, roughness: 0.20, clearcoat: 0.94,
       clearcoatRoughness: 0.13, transparent: true, opacity: 0.30, depthWrite: false,
     }),
-    board: material(0x305043, 0.48, 0.10),
+    board: material(0x463568, 0.48, 0.10),
     laminate: material(0x8e7545, 0.61),
     gold: material(0xd3a259, 0.27, 0.74),
     silver: material(0xb8b9ac, 0.29, 0.78),

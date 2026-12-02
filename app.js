@@ -171,10 +171,10 @@ import { editions, project } from "./project.js";
   renderer.shadowMap.type = THREE.PCFShadowMap;
 
   const scene = new THREE.Scene();
-  const warm = new THREE.Color(0xeff0fa);
-  const night = new THREE.Color(0x19172d);
+  const warm = new THREE.Color(0xb8a9ec);
+  const night = new THREE.Color(0x23143d);
   scene.background = warm.clone();
-  scene.fog = new THREE.FogExp2(0xe9e4da, .021);
+  scene.fog = new THREE.FogExp2(warm, .021);
   const camera = new THREE.PerspectiveCamera(37, innerWidth / innerHeight, .1, 60);
   camera.position.set(0, .15, 11.5);
 
@@ -206,7 +206,7 @@ import { editions, project } from "./project.js";
   floor.receiveShadow = true;
   scene.add(floor);
 
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(3.55, .008, 8, 180), new THREE.MeshBasicMaterial({ color: 0xf04a24, transparent: true, opacity: .34, depthWrite: false }));
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(3.55, .008, 8, 180), new THREE.MeshBasicMaterial({ color: 0xff6849, transparent: true, opacity: .34, depthWrite: false }));
   ring.rotation.x = 1.22;
   scene.add(ring);
 
@@ -218,7 +218,7 @@ import { editions, project } from "./project.js";
   keyLight.shadow.radius = 3.4;
   keyLight.shadow.normalBias = .025;
   scene.add(keyLight);
-  const signalLight = new THREE.PointLight(0xf04a24, 27, 16, 2);
+  const signalLight = new THREE.PointLight(0xff6849, 27, 16, 2);
   signalLight.position.set(-5, 1, 4);
   scene.add(signalLight);
   const coolLight = new THREE.PointLight(0xc9dcf6, 12, 16, 2);
@@ -366,7 +366,7 @@ import { editions, project } from "./project.js";
 
     const edition = activeScene === 4 || activeScene === 5 ? selectedEdition : editions.genesis;
     cartridge.setEdition(edition);
-    signalLight.color.setHex(edition.accent ?? 0xf04a24);
+    signalLight.color.setHex(edition.accent ?? 0xff6849);
     scene.background.copy(warm).lerp(night, dark);
     scene.fog.color.copy(scene.background);
     document.body.classList.toggle("is-dark", dark > .65);
