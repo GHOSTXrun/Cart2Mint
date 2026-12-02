@@ -8,7 +8,10 @@ export default defineConfig({
     name: 'cartridge-site-header',
     transformIndexHtml: {
       order: 'pre',
-      handler(html) {
+      handler(html, { path }) {
+        if (process.env.VERCEL_ENV === 'production' && !path.startsWith('/launch/')) {
+          html = html.replace(/\s*<meta name="robots" content="noindex,nofollow">/, '');
+        }
         return html.replace(/<!-- site-header(?::(library|docs))? -->/, (_, page) => {
           const header = readFileSync(new URL('./shared/site-header.html', import.meta.url), 'utf8');
           if (!page) return header;
