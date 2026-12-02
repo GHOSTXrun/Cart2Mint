@@ -171,8 +171,8 @@ import { editions, project } from "./project.js";
   renderer.shadowMap.type = THREE.PCFShadowMap;
 
   const scene = new THREE.Scene();
-  const warm = new THREE.Color(0xe9e4da);
-  const night = new THREE.Color(0x222722);
+  const warm = new THREE.Color(0xeff0fa);
+  const night = new THREE.Color(0x19172d);
   scene.background = warm.clone();
   scene.fog = new THREE.FogExp2(0xe9e4da, .021);
   const camera = new THREE.PerspectiveCamera(37, innerWidth / innerHeight, .1, 60);

@@ -1,0 +1,119 @@
+:root {
+  --site-font: "Inter", "Segoe UI", system-ui, sans-serif;
+  --site-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --site-mono: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+  --site-background: #eff0fa;
+  --site-surface: #fafaff;
+  --site-night: #19172d;
+  --site-ink: #211c38;
+  --site-muted: #575370;
+  --site-coral: #ff6849;
+  --site-coral-ink: #a03524;
+  --site-border: #c7c5db;
+  --canvas: var(--site-background);
+  --paper: var(--site-background);
+  --paper-deep: #e1e1f1;
+  --ink: var(--site-ink);
+  --muted: var(--site-muted);
+  --signal: var(--site-coral);
+  --accent: var(--site-coral);
+  --accent-ink: var(--site-coral-ink);
+  --orange: var(--site-coral-ink);
+  --orange-light: #ff967f;
+  --dark: var(--site-night);
+  --cream: #f5f2ff;
+  --light-muted: #c4bfd7;
+  --edge: #e8e1ff40;
+  --line: var(--site-border);
+  --rule: var(--site-border);
+  --mono: var(--site-mono);
+  font-family: var(--site-font);
+  background: var(--site-background);
+}
+
+body {
+  font-family: var(--site-font);
+  accent-color: var(--site-coral);
+}
+
+h1, h2, h3, h1 em, h2 em {
+  font-family: var(--site-display);
+}
+
+h1 em, h2 em {
+  color: var(--accent-ink);
+}
+
+.brand, .site-nav a, .site-nav button, .replay {
+  font-family: var(--site-mono);
+}
+
+.brand .brand-mark {
+  display: block;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border-radius: 10px;
+}
+
+body.is-dark {
+  --ink: #f8f5ff;
+  --muted: #c4bfd7;
+  --accent-ink: #ff9b85;
+  --line: #e8e1ff45;
+}
+
+.registry, .workstation {
+  background: radial-gradient(ellipse at 82% 4%, #dedcf8 0%, transparent 42%), var(--site-background);
+}
+
+.registry { --plate: var(--site-night); }
+.registry .site-header, .workstation .site-header {
+  background: var(--site-surface);
+}
+
+body:has(.arcade) {
+  --muted: #c4bfd7;
+  color: var(--cream);
+  color-scheme: dark;
+  background: var(--site-night);
+}
+
+.arcade {
+  background: radial-gradient(ellipse at 45% 25%, #4d3d72, transparent 63%), var(--site-night);
+}
+
+.studio-light {
+  background: radial-gradient(circle at var(--light-x, 70%) var(--light-y, 30%), #fff9, transparent 32%);
+}
+
+.replay--primary {
+  background: var(--site-coral);
+  border-color: var(--site-coral);
+  color: var(--site-ink);
+}
+
+.replay--primary i {
+  background: var(--site-night);
+  color: #fff;
+}
+
+.feature-dialog, .hotspot span {
+  background: var(--site-surface);
+  color: var(--site-ink);
+  border-color: var(--site-border);
+}
+
+::selection { background: var(--site-coral); color: var(--site-ink); }
+
+@media (max-width: 850px), (max-aspect-ratio: 1/1) {
+  body:not(.registry):not(.workstation) .site-header {
+    background: linear-gradient(var(--site-background) 35%, transparent);
+  }
+
+  body.is-dark .site-header {
+    background: linear-gradient(var(--site-night) 35%, transparent);
+  }
+
+  .brand .brand-mark { width: 32px; height: 32px; }
+}
