@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e9e4da">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="View the confirmed transaction and play your published cartridge.">
+  <title>Publishing status — CARTRIDGE</title>
+  <link rel="icon" href="/genesis/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/studio/workstation.css">
+  <link rel="stylesheet" href="/launch/release.css">
+</head>
+<body class="workstation launch-page publication-page">
+  <a class="skip-link" href="#release-workspace">Skip to publication record</a>
+  <div class="paper-noise" aria-hidden="true"></div>
+  <!-- site-header -->
+  <main class="workstation-main launch-main" id="release-workspace">
+    <div class="workstation-heading launch-heading">
+      <div>
+        <h1 id="release-title"><span id="release-title-main">Publishing</span> <em id="release-title-emphasis">status.</em></h1>
+        <p id="release-intro" role="status">Checking Mainnet and publication record…</p>
+      </div>
+      <ol class="studio-steps workflow" aria-label="Studio workflow" id="publication-steps" hidden>
+        <li data-ready="true"><span>01</span> Build</li>
+        <li data-ready="true"><span>02</span> Playtest</li>
+        <li data-ready="true"><span>03</span> Press</li>
+        <li id="launch-step" data-ready="true"><span>04</span> Launch</li>
+        <li id="publish-step" aria-current="step"><span>05</span> Publish</li>
+      </ol>
+    </div>
+    <div class="launch-grid" id="released" hidden>
+      <section class="launch-preview" aria-labelledby="live-cartridge-heading">
+        <div class="station-head"><h2 id="live-cartridge-heading">Published cartridge</h2></div>
+        <figure class="hardware launch-hardware" id="release-art" hidden></figure>
+      </section>
+      <section class="launch-record" aria-labelledby="record-heading">
+        <div class="station-head"><h2 id="record-heading">Release record</h2></div>
+        <dl id="release-facts" class="manifest launch-facts"></dl>
+        <p class="plain-note">The Solana transaction identifies the mint and creator. CARTRIDGE records the association between that mint and the game package.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="action-bar" id="publication-actions" hidden>
+    <div class="action-inner">
+      <p class="work-status" id="copy-status" role="status" aria-live="polite"></p>
+      <div class="actions">
+          <button class="replay" type="button" id="copy-ca">Copy CA</button>
+          <a class="replay" id="share-game" target="_blank" rel="noopener noreferrer"><span>Share on X</span><i aria-hidden="true">↗</i></a>
+          <a class="replay" id="play-game"><span>Play your game</span><i aria-hidden="true">↗</i></a>
+          <a class="replay replay--primary" id="view-cartridge"><span>View cartridge</span><i aria-hidden="true">↗</i></a>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="../public-release.js"></script>
+</body>
+</html>

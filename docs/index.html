@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e9e4da">
+  <meta name="description" content="Technical documentation for CARTRIDGE Studio, the Arcade runtime, verified game packages, and Solana publishing.">
+  <title>Docs — CARTRIDGE</title>
+  <link rel="icon" href="/genesis/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/catalog/surface.css">
+  <link rel="stylesheet" href="./docs.css">
+</head>
+<body class="registry">
+  <a class="skip-link" href="#page-content">Skip to content</a>
+  <div class="paper-noise" aria-hidden="true"></div>
+  <!-- site-header:docs -->
+  <main class="registry-main docs-page" id="page-content">
+    <header class="registry-heading docs-hero">
+      <h1>Cartridge <em>Docs.</em></h1>
+      <p>Build a game, verify the cartridge, and understand what happens when you publish it.</p>
+    </header>
+
+    <div class="docs-layout">
+      <nav class="docs-nav" aria-label="On this page">
+        <p class="docs-nav-title">On this page</p>
+        <div class="docs-nav-list">
+          <a href="#overview" aria-current="location">01 <span>Overview</span></a>
+          <a href="#workflow">02 <span>How it works</span></a>
+          <a href="#engine">03 <span>Game engine</span></a>
+          <a href="#studio">04 <span>Cartridge Studio</span></a>
+          <a href="#format">05 <span>Cartridge architecture</span></a>
+          <a href="#launch">06 <span>Token launch</span></a>
+          <a href="#play">07 <span>Arcade &amp; Library</span></a>
+          <a href="#ecosystem">08 <span>$CART ecosystem</span></a>
+          <a href="#recover">09 <span>Security &amp; recovery</span></a>
+          <a href="#roadmap">10 <span>Roadmap</span></a>
+          <a href="#local">11 <span>Developers &amp; open source</span></a>
+        </div>
+      </nav>
+
+      <article class="docs-content" aria-label="CARTRIDGE documentation">
+        <section id="overview" aria-labelledby="overview-title">
+          <header class="chapter-heading">
+            <span class="chapter-number" aria-hidden="true">01</span>
+            <h2 id="overview-title">Overview</h2>
+          </header>
+          <dl class="docs-facts docs-project">
+            <div><dt>Project</dt><dd>CARTRIDGE</dd></div>
+            <div><dt>Category</dt><dd>Playable Token Launchpad</dd></div>
+            <div><dt>Core principle</dt><dd>Playable Before Tradable.</dd></div>
+          </dl>
+          <div class="docs-overview">
+            <div class="docs-prose">
+              <p class="docs-lead">CARTRIDGE gives creators a way to build and share a browser game before they decide to launch a token. A CARTRIDGE release pairs a token mint with a specific, playable version of a game.</p>
+              <p>A token-first meme launch starts with the asset. CARTRIDGE starts with a game that players can try. Where reward-based GameFi ties play to earning or spending, CARTRIDGE keeps the game accessible to anyone. Players can try official and public cartridges without buying a token or connecting a wallet.</p>
+            </div>
+            <figure class="docs-edition">
+              <img src="../cartridges/official/frontier.webp" width="600" height="370" alt="Orange PIXEL FRONTIER cartridge labeled 0001, rendered from the shared 3D model">
+              <figcaption>PIXEL FRONTIER / 0001</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section id="workflow" aria-labelledby="workflow-title">
+          <header class="chapter-heading">
+            <span class="chapter-number" aria-hidden="true">02</span>
+            <h2 id="workflow-title">How it works</h2>
+          </header>
+          <p class="docs-lead">Playable Before Tradable is a rule of the CARTRIDGE release workflow. Studio unlocks the press after a creator runs a playtest of the current revision. The launch form opens from the verified cartridge that the press produces.</p>
+          <figure class="docs-diagram">
+            <ol class="workflow-diagram" role="list" aria-label="Build through play">
+              <li><span class="doc-label">01</span><strong>Build</strong><span>Choose a template, tune the game, and edit its artwork.</span></li>
+              <li><span class="doc-label">02</span><strong>Playtest</strong><span>Run the current revision in Studio. Game edits require a new playtest.</span></li>
+              <li><span class="doc-label">03</span><strong>Press</strong><span>Generate the artwork and save a SHA-256-verified cartridge file.</span></li>
+              <li><span class="doc-label">04</span><strong>Launch</strong><span>Review a Mainnet quote and approve the mint transaction in your wallet.</span></li>
+              <li><span class="doc-label">05</span><strong>Publish</strong><span>Once the mint is final, save the verified package to the public Library.</span></li>
+              <li><span class="doc-label">06</span><strong>Play</strong><span>Open the public detail page or load the cartridge in Arcade.</span></li>
+            </ol>
+            <figcaption>A pressed cartridge can go straight from Studio to Arcade for local play.</figcaption>
+          </figure>
+          <div class="registry-actions docs-actions">
+            <a class="replay replay--primary" href="/studio/"><span>Open Studio</span><i aria-hidden="true">↗</i></a>
+            <a class="replay" href="/arcade/"><span>Open Arcade</span><i aria-hidden="true">↗</i></a>
+            <a class="replay" href="/library/"><span>Browse Library</span><i aria-hidden="true">↗</i></a>
+          </div>
+        </section>
+
+        <section id="engine" aria-labelledby="engine-title">
+          <header class="chapter-heading">
+            <span class="chapter-number" aria-hidden="true">03</span>
+            <h2 id="engine-title">Game engine</h2>
+          </header>
+          <p class="docs-lead">Studio implements six game types. The 2D Canvas runtime advances gameplay in fixed steps and draws a 320 × 180 frame that Arcade displays on the 3D device. GENESIS uses its original built-in runner. The other five official games use the configurable Studio runtime.</p>
+          <figure class="docs-diagram">
+            <ul class="docs-games" id="official-games" role="list" aria-label="Official games"></ul>
+            <figcaption>Gameplay frames captured from the six official cartridges running in Arcade.</figcaption>
+          </figure>
+          <template id="official-game">
+            <li>
+              <img width="320" height="180" loading="lazy" decoding="async" alt="">
+              <div class="game-caption">
+                <span class="doc-label"></span>
+                <h3></h3>
+                <p></p>
+                <span class="game-actions"></span>
+                <a class="docs-text-link"><span></span> <span aria-hidden="true">↗</span></a>
+              </div>
+            </li>
+          </template>
+          <h3>Arcade controls</h3>
+          <p>On desktop, select any of the six cards flanking the device or press <kbd>1</kbd> through <kbd>6</kbd>. On a phone, swipe the three-card rack or use its arrows. Select a card, then press Start on the device or <kbd>Enter</kbd> on a keyboard.</p>
+          <dl class="docs-facts docs-controls">
+            <div><dt>D-pad</dt><dd>Use the onscreen D-pad, arrow keys, or WASD to move, steer, or slide.</dd></div>
+            <div><dt>Buttons A and B</dt><dd>Tap A or B on the device. On a keyboard, press <kbd>Space</kbd> or <kbd>X</kbd> for A, and <kbd>Z</kbd> for B.</dd></div>
+            <div><dt>Start and Select</dt><dd><kbd>Enter</kbd> to start or pause, <kbd>C</kbd> for Select.</dd></div>
+            <div><dt>Power and eject</dt><dd><kbd>O</kbd> for power and <kbd>E</kbd> to eject a loaded card. Use the switch and card on touchscreens.</dd></div>
+          </dl>
+        </section>
+
+        <section id="studio" aria-labelledby="studio-title">
+          <header class="chapter-heading">
+            <span class="chapter-number" aria-hidden="true">04</span>
+            <h2 id="studio-title">Cartridge Studio</h2>
+          </header>
+          <p class="docs-lead">Choose a game template, select and recolor a player sprite, and build a scene from the preset backgrounds or your own image. Set the title, pace, difficulty, and hazards in Cartridge Configuration. Each of the three newer templates adds settings for its own mechanics.</p>
+          <dl class="docs-facts docs-controls">
+            <div><dt>Racing</dt><dd>Course length and handling</dd></div>
+            <div><dt>Dungeon Explorer</dt><dd>Vault size and lamp range</dd></div>
+            <div><dt>Brick Breaker</dt><dd>Block formation and paddle width</dd></div>
+          </dl>
+          <figure class="docs-shot">
+            <img src="./media/studio.jpg" width="1440" height="1040" loading="lazy" decoding="async" alt="Studio running a Racing playtest, with six templates on the left and editable course settings on the right">
+            <figcaption>Studio with the Racing template selected. Play the current revision in Game Runtime while you refine the settings.</figcaption>
+          </figure>
+          <p>Open the Cartridge tab to inspect the 3D model, choose a shell finish, edit the version, and preview generated or uploaded cover art. Save Draft keeps work in this browser. The Studio library imports exported cartridges and reopens pressed copies for play.</p>
+          <p>Press Cartridge becomes available after the current revision plays in Studio. The press saves the file, reads it back, and verifies its hash before offering Download cartridge, Insert in Arcade, and Launch token.</p>
+          <figure class="docs-shot docs-shot--inset">
+            <img src="./media/studio-press.jpg" width="960" height="618" loading="lazy" decoding="async" alt="Studio press result with a rendered cartridge, game version, runtime identifier, and verified SHA-256 hash">
+            <figcaption>The press result exposes the exact package ID, version, and content hash.</figcaption>
+          </figure>
+          <div class="registry-actions docs-actions">
+            <a class="replay replay--primary" href="/studio/"><span>Open Studio</span><i aria-hidden="true">↗</i></a>
+          </div>
+        </section>
+
+        <section id="format" aria-labelledby="format-title">
+          <header class="chapter-heading">
+            <span class="chapter-number" aria-hidden="true">05</span>
+            <h2 id="format-title">Cartridge architecture</h2>
+          </header>
+          <p class="docs-lead">The cartridge file is the handoff between authoring, play, and publishing. Studio writes a verified snapshot that Arcade can load locally and the release API can serve to other players after publication.</p>
+          <figure class="architecture-diagram">
+            <div class="architecture-row">
+              <span class="doc-label">Authoring &amp; local play</span>
+              <ol class="architecture-track" role="list" aria-label="Studio to local Arcade">
+                <li><strong>Studio</strong><span>Template configuration and raster assets</span></li>
+                <li><strong>.cartridge.json</strong><span>Manifest, game data, artwork, and SHA-256</span></li>
+                <li><strong>Loader / Canvas runtime</strong><span>Checks package integrity and runs the template</span></li>
+                <li><strong>Arcade</strong><span>Maps inputs and runtime frames to the handheld</span></li>
+              </ol>
+            </div>
+            <div class="architecture-bridge">The verified file can also enter the public release workflow</div>
+            <div class="architecture-row">
+              <span class="doc-label">Optional public release</span>
+              <ol class="architecture-track" role="list" aria-label="Launch to public Arcade">
+                <li><strong>Launch / release API</strong><span>Stages the package and prepares a quote for the wallet</span></li>
+                <li><strong>Pump / Solana</strong><span>Executes and finalizes the wallet-approved mint transaction</span></li>
+                <li><strong>Supabase</strong><span>Persists the release record and serves its public metadata</span></li>
+                <li><strong>Library / Arcade</strong><span>Loads the published package for play</span></li>
+              </ol>
+            </div>
+            <figcaption>Solana verifies the mint transaction. CARTRIDGE stores the relationship between the mint and the game package in its database.</figcaption>
+          </figure>
+          <h3>Package format and integrity</h3>
+          <p>A <code>.cartridge.json</code> file uses format <code>cartridge.package</code> at version <code>1</code>. The runtime identifier <code>cartridge.canvas.v1</code> selects the compatible game runtime. The manifest identifies the game, version, cover, content hash, and game asset. The <code>game</code> object contains the validated template settings.</p>
+          <p>The press hashes the UTF-8 encoding of <code>JSON.stringify({ runtimeId, game, coverImage })</code> using SHA-256. The cartridge ID is <code>crg-</code> followed by the first 24 hexadecimal characters of that hash. The game version is part of the hashed settings, so an edited or versioned release is a distinct snapshot. Publication details preserve the version and timestamp for that snapshot.</p>
+          <div class="docs-code" aria-labelledby="package-example-title">
+            <div class="docs-code-bar">
+              <h4 id="package-example-title">relay-run.cartridge.json</h4>
+              <button class="docs-copy" id="copy-package" type="button" hidden>Copy example</button>
+            </div>
+            <pre tabindex="0" aria-label="Cartridge JSON example"><code id="package-example"></code></pre>
+          </div>
+          <p class="docs-code-note">Selected fields from the verified Relay Run sample. The full package includes the cover data and complete game settings. <a class="docs-text-link" id="download-sample" download="relay-run.cartridge.json" hidden>Download the full sample <span aria-hidden="true">↓</span></a></p>
+          <span class="sr-only" id="copy-status" role="status"></span>
+          <p>The hash verifies package integrity. Copyright, licensing, and proof of token ownership are separate matters. A community detail page exposes both the content hash and the Solana transaction so players can inspect each record.</p>
+          <p>Standalone packages carry <code>creatorWallet: null</code>. The creator's wallet belongs to the release record. The online storage adapter uses Supabase Postgres for the verified package, release state, and mint association. Supabase Storage serves token images and metadata. The public API returns a community release after the mint is finalized and the creator publishes the cartridge.</p>
+        </section>
+
+        <section id="launch" aria-labelledby="launch-title">
+          <header class="chapter-heading">
+            <span class="chapter-number" aria-hidden="true">06</span>
+            <h2 id="launch-title">Token launch</h2>
+          </header>
+          <p class="docs-lead">CARTRIDGE builds a Pump token creation transaction on Solana Mainnet from a cartridge you have already played and pressed. Your wallet authorizes the transaction. Publishing the game is a separate step after finality.</p>
+          <ol class="docs-steps">
+            <li><strong>Playtest and press.</strong> Run the current revision in Studio, press it, and choose <strong>Launch token</strong> from the verified result.</li>
+            <li><strong>Connect a wallet.</strong> Connect Phantom, Solflare, or a compatible Wallet Standard wallet. A signed message verifies your address for saving and recovering releases.</li>
+            <li><strong>Enter the token details.</strong> Review the name, symbol, description, artwork, and optional website and X link. Studio's game information supplies the starting values.</li>
+            <li><strong>Review the transaction.</strong> Request a current quote. The screen shows the Pump creation fee, Solana network fee, estimated account costs, optional initial buy, and estimated wallet debit.</li>
+            <li><strong>Sign and wait for finality.</strong> Review the quoted transaction in your wallet. CARTRIDGE validates the returned signatures, saves the transaction record, and submits it to Mainnet. Chain status follows the saved signature.</li>
+            <li><strong>Publish cartridge.</strong> After the mint is finalized, select <strong>Publish cartridge</strong> to make the game visible in the Library with its mint address and transaction link.</li>
+          </ol>
+          <aside class="docs-note" aria-label="Launch cost and verification">
+            <p><strong>Initial buy defaults to 0 SOL.</strong> Creating a token can still require a network transaction fee and funds for on-chain accounts. An optional buy belongs to the same reviewed transaction and requires your approval.</p>
+            <p><strong>Verification status.</strong> Network and storage readiness, unsigned transaction preflight, and recovery scenarios have been checked. A paid, wallet-signed Mainnet launch and publish remains an end-to-end verification milestone.</p>
+          </aside>
+          <figure class="docs-shot">
+            <img src="./media/launch-review.jpg" width="1440" height="1149" loading="lazy" decoding="async" alt="Launch page before wallet connection, with the optional initial buy set to zero SOL and fees awaiting a quote">
+            <figcaption>Launch before wallet approval. The estimate populates when the creator requests a quote.</figcaption>
+          </figure>
+          <p>CARTRIDGE uses the Pump SDK's Token-2022 creation instruction. A positive initial buy adds a Pump buy instruction. The reviewed transaction determines the expected debit for that attempt.</p>
+          <p class="docs-references">
+            <a class="docs-text-link" href="https://pump.fun/docs/fees" target="_blank" rel="noopener noreferrer">Pump fees ↗</a>
+            <a class="docs-text-link" href="https://github.com/pump-fun/pump-public-docs/blob/main/docs/instructions/COIN_CREATION.md" target="_blank" rel="noopener noreferrer">Pump creation instruction ↗</a>
+            <a class="docs-text-link" href="https://solana.com/developers/docs/core/transactions" target="_blank" rel="noopener noreferrer">Solana transaction docs ↗</a>
+          </p>
+        </section>
+
+        <section id="play" aria-labelledby="play-title">
+          <header class="chapter-heading">
+            <span class="chapter-number" aria-hidden="true">07</span>
+            <h2 id="play-title">Arcade &amp; Library</h2>
+          </header>
+          <p class="docs-lead">Arcade uses the same 3D device for official games, local cartridges, Studio examples, and compatible public releases. Selecting a card runs the insert animation and loads its game. Eject returns an official card to its rack position.</p>
+          <figure class="docs-shot">
+            <img src="./media/arcade.jpg" width="1440" height="810" loading="lazy" decoding="async" alt="The centered CARTRIDGE handheld with six official cartridges arranged in two banks on desktop">
+            <figcaption>The desktop Arcade displays all six official games around the CRG–01. Phones use a three-card rack.</figcaption>
+          </figure>
+          <dl class="docs-facts docs-records">
+            <div><dt>Official cartridges</dt><dd>Built-in games from CARTRIDGE with official serials 0000 through 0005 and release status Unreleased unless a mint is configured.</dd></div>
+            <div><dt>Studio examples</dt><dd>Playable packages from CARTRIDGE LAB, labeled Sample Cartridge with an Unreleased status.</dd></div>
+            <div><dt>Community releases</dt><dd>Verified packages from creators. Their public records identify the creator, version, mint, and finalized transaction.</dd></div>
+          </dl>
+          <p>Open a cartridge detail page to inspect its 3D model and use the embedded player. Community releases also link to their transaction on the explorer. Choose <strong>Play game</strong> in the Library to insert a cartridge directly in Arcade. The Controls menu offers an LCD view and access to My cartridges.</p>
+          <div class="registry-actions docs-actions">
+            <a class="replay replay--primary" href="/library/"><span>Browse Library</span><i aria-hidden="true">↗</i></a>
+            <a class="replay" href="/cartridge/genesis"><span>View GENESIS 0000</span><i aria-hidden="true">↗</i></a>
+          </div>
+        </section>
+
+        <section id="ecosystem" aria-labelledby="ecosystem-title">
+          <header class="chapter-heading">
+            <span class="chapter-number" aria-hidden="true">08</span>
+            <h2 id="ecosystem-title">$CART ecosystem</h2>
+          </header>
+          <p class="docs-lead">$CART is the proposed project token for a longer-term creator ecosystem. The project token is currently marked Unreleased. Creators can build, test, press, and share playable games today. Arcade access and Studio creation are available without a token purchase.</p>
+          <h3>Planned creator services</h3>
+          <dl class="docs-facts docs-roadmap-grid">
+            <div><dt>Premium Game Templates</dt><dd>Additional starting points for more specialized game designs.</dd></div>
+            <div><dt>Creator Asset Packs</dt><dd>Sets of reusable sprites, backgrounds, and cartridge artwork.</dd></div>
+            <div><dt>Advanced Studio Tools</dt><dd>More control over game settings, assets, and playtesting.</dd></div>
+            <div><dt>Publishing Services</dt><dd>Services to help creators prepare and manage public releases.</dd></div>
+            <div><dt>Developer Grants</dt><dd>A proposed program to support builders and toolmakers.</dd></div>
+            <div><dt>Community Proposals</dt><dd>A path for contributors to suggest and discuss ecosystem changes.</dd></div>
+          </dl>
+          <p>These services are roadmap items. Availability and any role for $CART would be specified when a service is ready.</p>
+        </section>
+
+        <section id="recover" aria-labelledby="recover-title">
+          <header class="chapter-heading">
+            <span class="chapter-number" aria-hidden="true">09</span>
+            <h2 id="recover-title">Security &amp; recovery</h2>
+          </header>
+          <h3>Package checks and runtime boundaries</h3>
+          <p>Imported packages must pass format, runtime, and SHA-256 verification. The runtime executes the built-in game templates using settings and raster media from the package. A cartridge file can supply game data and artwork only. The inline detail player uses the same Arcade runtime.</p>
+          <h3>Wallet access and storage</h3>
+          <p>Local drafts and pressed files stay in the browser's IndexedDB. Export a cartridge for a portable copy. The release API verifies wallet ownership before exposing saved launch attempts. A published record retains the verified package for playback on other devices. The signing key stays with your wallet.</p>
+          <h3>Recover an interrupted release</h3>
+          <ol class="docs-steps">
+            <li>Reconnect the same wallet in Launch, select <strong>Find saved releases</strong>, and open the recorded attempt.</li>
+            <li>Use <strong>Check Mainnet status</strong> to reconcile the saved signature. Wait for a definite result before preparing another mint.</li>
+            <li>If a signed submission was interrupted and the existing transaction is still valid, select <strong>Resend signed transaction</strong>. The service checks the chain and uses the original wallet-signed bytes.</li>
+            <li>After finality, retry <strong>Publish cartridge</strong> from that release. If the recorded transaction is definitively failed or expired, review a fresh quote before signing again.</li>
+          </ol>
+          <aside class="docs-note" aria-label="Recover with the saved signature">
+            <p><strong>Start with the saved signature.</strong> A delayed response alone is an ambiguous result. Reopen the existing attempt before authorizing any new transaction.</p>
+          </aside>
+        </section>
+
+        <section id="roadmap" aria-labelledby="roadmap-title">
+          <header class="chapter-heading">
+            <span class="chapter-number" aria-hidden="true">10</span>
+            <h2 id="roadmap-title">Roadmap</h2>
+          </header>
+          <ol class="docs-milestones" role="list">
+            <li><span class="doc-label">Phase I / Implemented</span><h3>Core Infrastructure</h3><p>Game runtimes, Studio authoring and local drafts, the 3D Arcade, and verified cartridge files.</p></li>
+            <li><span class="doc-label">Phase II / In progress</span><h3>Publishing Network</h3><p>The public Library, package storage, and release API are implemented. Mainnet launch and recovery are built. A paid end-to-end launch remains an acceptance milestone.</p></li>
+            <li><span class="doc-label">Phase III / Underway</span><h3>Creator Expansion</h3><p>Six templates and their editing controls are implemented. Additional templates, asset collections, and Studio tools are planned.</p></li>
+            <li><span class="doc-label">Phase IV / Planned</span><h3>Open Cartridge Ecosystem</h3><p>Community development tools, creator services, proposals, and a longer-term role for $CART.</p></li>
+          </ol>
+        </section>
+
+        <section id="local" aria-labelledby="local-title">
+          <header class="chapter-heading">
+            <span class="chapter-number" aria-hidden="true">11</span>
+            <h2 id="local-title">Developers &amp; open source</h2>
+          </header>
+          <p class="docs-lead">The app uses static HTML, CSS, and JavaScript built with Vite. Three.js renders the product and Arcade scenes. Canvas 2D draws the games, IndexedDB persists local work, and Web Crypto verifies package integrity.</p>
+          <dl class="docs-facts docs-records">
+            <div><dt>Frontend</dt><dd>Vite, Three.js, Canvas 2D, IndexedDB, Web Crypto</dd></div>
+            <div><dt>Release service</dt><dd>Node.js, Vercel Functions, Supabase Postgres and Storage, SQLite for local preview</dd></div>
+            <div><dt>Solana integration</dt><dd>Wallet Standard, Solana web3.js, SPL Token, Pump SDK</dd></div>
+          </dl>
+          <h3>Run locally</h3>
+          <p>Use Node.js 22 and npm. Install the locked dependencies and start the dev server.</p>
+          <div class="docs-code" aria-label="Local development commands">
+            <div class="docs-code-bar"><h4>Development</h4></div>
+            <pre tabindex="0"><code>npm ci
+npm run dev</code></pre>
+          </div>
+          <p>Open <a href="http://127.0.0.1:46345/docs/">http://127.0.0.1:46345/docs/</a>. To serve the production build locally, run the following commands after stopping the dev server.</p>
+          <div class="docs-code" aria-label="Production build preview commands">
+            <div class="docs-code-bar"><h4>Build preview</h4></div>
+            <pre tabindex="0"><code>npm run build
+npm run preview</code></pre>
+          </div>
+          <p>The local preview can use SQLite with Mainnet signing disabled. For connected publishing, copy the repository's <code>.env.example</code> to <code>.env.local</code>, configure the application origin and HTTPS Mainnet RPC, and initialize Supabase with <code>server/supabase.sql</code>. Set private credentials in the server environment. Enable Mainnet launch only in an environment configured for wallet-approved transactions. <code>/api/phase5/config</code> reports network and storage readiness.</p>
+          <h3 id="licenses">Source and licenses</h3>
+          <p>The homepage adapts Nacho Torres's Interactive Product Showcase. Arcade adapts Andrii Babintsev's Interactive Game Boy scene and interaction code. CARTRIDGE uses its own hardware geometry, branding, and game artwork.</p>
+          <ul class="docs-license-links">
+            <li><a href="/licenses/interactive-product-showcase.txt">Interactive Product Showcase MIT license</a></li>
+            <li><a href="/licenses/interactive-game-boy.txt">Interactive Game Boy MIT license</a></li>
+            <li><a href="/licenses/three.txt">Three.js MIT license</a></li>
+          </ul>
+        </section>
+      </article>
+    </div>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

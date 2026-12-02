@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e9e4da">
+  <meta name="description" content="View the CARTRIDGE game and its publication record, then play in the Arcade.">
+  <title>Cartridge details — CARTRIDGE</title>
+  <base href="/cartridge/">
+  <link rel="icon" href="/genesis/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/catalog/surface.css">
+</head>
+<body class="registry">
+  <a class="skip-link" href="#page-content">Skip to content</a>
+  <div class="paper-noise" aria-hidden="true"></div>
+  <!-- site-header -->
+  <main class="registry-main detail-page" id="page-content">
+    <a class="text-link detail-back" href="/library/"><span aria-hidden="true">←</span> Cartridge Library</a>
+    <div class="registry-heading detail-heading">
+      <div>
+        <p class="registry-label" id="detail-label" hidden></p>
+        <h1 id="detail-title">Cartridge details</h1>
+      </div>
+      <p id="detail-intro" role="status">Loading cartridge…</p>
+    </div>
+
+    <div id="detail-content" hidden>
+      <div class="detail-layout">
+        <div class="detail-gallery">
+          <figure class="catalog-visual detail-visual" id="detail-model" aria-label="Cartridge preview"></figure>
+          <div class="registry-actions detail-actions">
+            <button class="replay replay--primary" id="play-inline" type="button" aria-controls="game-player" aria-expanded="false">Play game <i aria-hidden="true">↓</i></button>
+            <a class="replay" id="play-arcade">Open in Arcade <i aria-hidden="true">↗</i></a>
+          </div>
+          <section class="detail-player" id="game-player" tabindex="-1" aria-labelledby="player-heading" hidden>
+            <div class="registry-section-heading">
+              <h2 id="player-heading">Game player</h2>
+              <button class="replay catalog-button" id="close-player" type="button">Close player</button>
+            </div>
+            <p>Press Start or Enter. Use the D-pad and A/B buttons on touchscreens.</p>
+            <div id="player-screen"></div>
+          </section>
+        </div>
+
+        <div class="detail-info">
+          <section aria-labelledby="cartridge-heading">
+            <div class="registry-section-heading"><h2 id="cartridge-heading">Cartridge record</h2></div>
+            <dl class="registry-facts" id="cartridge-facts"></dl>
+          </section>
+          <section aria-labelledby="token-heading">
+            <div class="registry-section-heading"><h2 id="token-heading">Token and transaction</h2></div>
+            <dl class="registry-facts" id="token-facts"></dl>
+            <p class="detail-proof" id="association-note"></p>
+            <div class="registry-actions record-actions">
+              <button class="replay catalog-button" id="copy-ca" type="button" hidden>Copy CA</button>
+              <a class="replay" id="share-game" target="_blank" rel="noopener noreferrer">Share on X <i aria-hidden="true">↗</i></a>
+            </div>
+            <p id="copy-status" class="detail-proof" role="status" hidden></p>
+          </section>
+          <section aria-labelledby="version-heading">
+            <div class="registry-section-heading"><h2 id="version-heading">Version history</h2></div>
+            <ol id="version-history" class="version-history"></ol>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="./details.js"></script>
+</body>
+</html>

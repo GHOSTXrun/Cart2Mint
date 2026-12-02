@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CARTRIDGE — Don't Just Launch a Token. Launch a Game.</title>
+  <meta name="description" content="CARTRIDGE turns playable games into launchable token communities. Explore the GENESIS 0000 cartridge in real time.">
+  <meta name="theme-color" content="#e9e4da">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="./genesis/mark.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CARTRIDGE">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="CARTRIDGE">
+  <meta property="og:description" content="Don't just launch a token. Launch a game.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#narrative">Skip to the cartridge story</a>
+
+  <div class="materialize" id="materialize" role="status" aria-live="polite">
+    <div class="materialize-word" aria-hidden="true"><span>C</span><span>0</span><span>0</span></div>
+    <div class="materialize-line"><i id="materialize-fill"></i></div>
+    <p>Preparing GENESIS 0000 <b id="materialize-value">00</b></p>
+  </div>
+
+  <canvas id="product-canvas" aria-hidden="true"></canvas>
+  <div class="studio-light" aria-hidden="true"></div>
+  <div class="paper-noise" aria-hidden="true"></div>
+  <div class="orbit-area" id="orbit-area" hidden tabindex="-1" aria-label="Rotate the cartridge" aria-describedby="orbit-instructions"></div>
+  <p class="sr-only" id="orbit-instructions">Drag or use the arrow keys to rotate. Use the zoom buttons, a two-finger pinch, or plus and minus to zoom. Press Escape to return to the scroll sequence.</p>
+
+  <header class="site-header">
+    <a class="brand" href="#genesis" aria-label="CARTRIDGE home">
+      <b><svg width="18" height="17" viewBox="0 0 35 33" aria-hidden="true"><path fill="currentColor" d="M0 6 6 0h29v7H9l-2 2v15l2 2h26v7H6l-6-6zM16 13h19v7H16z"/></svg></b><span>CARTRIDGE</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#genesis" aria-current="page">Home</a>
+      <a href="./arcade/">Arcade</a>
+      <a href="./studio/">Studio</a>
+      <a href="./library/">Library</a>
+      <a href="./docs/">Docs</a>
+    </nav>
+    <div class="header-tools">
+      <a class="header-icon" id="x-link" aria-label="CARTRIDGE on X" rel="noopener noreferrer" target="_blank" hidden>
+        <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h4.8l11.2 18h-4.8L4 3Zm15.5 0h-2L4.3 21h2L19.5 3Z" fill="currentColor"/></svg>
+      </a>
+      <button class="header-icon" id="x-status" type="button" data-feature="social" aria-label="CARTRIDGE on X">
+        <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h4.8l11.2 18h-4.8L4 3Zm15.5 0h-2L4.3 21h2L19.5 3Z" fill="currentColor"/></svg>
+      </button>
+      <button class="header-icon" type="button" data-feature="wallet" aria-label="Wallet">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V6a2 2 0 0 1 2-2h13v3M3 7h16a2 2 0 0 1 2 2v2M3 7v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2m0-5h-5a2.5 2.5 0 0 0 0 5h5v-5Z"/><path d="M16 13.5h.1"/></svg>
+      </button>
+      <button class="contract-control" id="contract-control" type="button" disabled aria-label="$CART contract address. Unreleased."><span>CA</span><b id="contract-status">Unreleased</b></button>
+    </div>
+  </header>
+
+  <div class="view-dock">
+    <div class="mode-readout" aria-hidden="true"><span>Mode</span><b id="mode-readout">Assembled</b></div>
+    <button class="view-control" id="view-control" type="button" aria-pressed="false"><span>Free view</span><i aria-hidden="true"></i></button>
+  </div>
+
+  <nav class="sequence" aria-label="Product showcase chapters">
+    <ol>
+      <li><a href="#genesis" data-sequence="0" class="is-active" aria-current="step"><span>01</span><i></i><b>Genesis</b></a></li>
+      <li><a href="#anatomy" data-sequence="1"><span>02</span><i></i><b>Anatomy</b></a></li>
+      <li><a href="#inside" data-sequence="2"><span>03</span><i></i><b>Inside</b></a></li>
+      <li><a href="#studio" data-sequence="3"><span>04</span><i></i><b>Studio</b></a></li>
+      <li><a href="#collection" data-sequence="4"><span>05</span><i></i><b>Collection</b></a></li>
+      <li><a href="#press-start" data-sequence="5"><span>06</span><i></i><b>Press start</b></a></li>
+    </ol>
+  </nav>
+
+  <main id="narrative">
+    <section class="scene scene--arrival is-active" id="genesis" data-scene="0" data-mode="Assembled" aria-labelledby="genesis-title">
+      <div class="scene-copy">
+        <p class="overline">Playable token launchpad</p>
+        <h1 id="genesis-title">Don't just<br>launch a token.<br><em>Launch a game.</em></h1>
+        <p class="summary">CARTRIDGE turns playable games into launchable token communities. Build a game, press a cartridge, and bring an entirely new world to life.</p>
+        <div class="scene-actions">
+          <a class="replay replay--primary" href="./studio/"><span>Create a cartridge</span><i aria-hidden="true">↗</i></a>
+          <a class="replay" href="./arcade/"><span>Play Genesis</span><i aria-hidden="true">↗</i></a>
+        </div>
+        <div class="scroll-cue" aria-hidden="true"><span>Scroll to disassemble</span><i></i></div>
+      </div>
+      <p class="object-id">GENESIS / 0000<br>First program cartridge</p>
+    </section>
+
+    <section class="scene scene--right" id="anatomy" data-scene="1" data-mode="Exploded anatomy" aria-labelledby="anatomy-title">
+      <div class="scene-copy">
+        <p class="overline">Anatomy of a cartridge</p>
+        <h2 id="anatomy-title">More than a token.<br><em>It's a world you can play.</em></h2>
+        <p>The hardware layers illustrate the software and data a digital cartridge carries.</p>
+        <div class="spec-line"><span>Digital layers</span><b>Select a marker to inspect</b></div>
+      </div>
+    </section>
+
+    <section class="scene scene--dark" id="inside" data-scene="2" data-mode="Transparent shell" aria-labelledby="inside-title">
+      <div class="scene-copy">
+        <p class="overline">Inside the game</p>
+        <h2 id="inside-title">Every cartridge<br><em>contains a world.</em></h2>
+        <p>A cartridge release records the game, its version, and the data needed to verify the build. A Solana mint can be linked after launch.</p>
+        <dl class="manifest">
+          <div><dt>Game</dt><dd>Code, assets, and rules</dd></div>
+          <div><dt>Release</dt><dd>Version and SHA-256 content hash</dd></div>
+          <div><dt>Token</dt><dd>Optional Solana mint address</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="scene scene--right" id="studio" data-scene="3" data-mode="Pressing sequence" aria-labelledby="studio-title">
+      <div class="scene-copy">
+        <p class="overline">Press your own</p>
+        <h2 id="studio-title">From idea to<br><em>playable token.</em></h2>
+        <p>Build from a template and test the game in Studio. Then press a versioned cartridge and link it to a Solana token.</p>
+        <ol class="studio-steps" aria-label="Studio workflow"><li>Build</li><li>Playtest</li><li>Press</li><li>Launch</li></ol>
+        <div class="scene-actions">
+          <a class="replay replay--primary" href="./studio/"><span>Enter Studio</span><i aria-hidden="true">↗</i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene" id="collection" data-scene="4" data-mode="Cartridge collection" aria-labelledby="collection-title">
+      <div class="scene-copy">
+        <p class="overline">Cartridge collection</p>
+        <h2 id="collection-title">Pick a<br><em>cartridge.</em></h2>
+        <p>Play Genesis in the Arcade or preview two more cartridge editions.</p>
+        <fieldset class="finish-picker">
+          <legend>Choose a cartridge</legend>
+          <button type="button" class="is-active" data-finish="genesis" aria-pressed="true"><i aria-hidden="true"></i><span>Genesis Runner</span></button>
+          <button type="button" data-finish="frontier" aria-pressed="false"><i aria-hidden="true"></i><span>Pixel Frontier</span></button>
+          <button type="button" data-finish="orbit" aria-pressed="false"><i aria-hidden="true"></i><span>Orbit Defender</span></button>
+        </fieldset>
+        <div class="edition-detail" aria-live="polite">
+          <div class="spec-line"><span id="edition-id">No. 0000</span><b id="edition-genre">Endless runner</b></div>
+          <p id="edition-description">Run through the service tunnels of a dormant machine and jump across broken circuits.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene scene--right scene--final" id="press-start" data-scene="5" data-mode="Assembled" aria-labelledby="press-start-title">
+      <div class="scene-copy">
+        <p class="overline">Press start</p>
+        <h2 id="press-start-title">The next game<br><em>is yours.</em></h2>
+        <p>Playable before tradable. Start with a game people can play, then give its community a way to grow.</p>
+        <div class="scene-actions">
+          <a class="replay replay--primary" href="./studio/"><span>Start creating</span><i aria-hidden="true">↗</i></a>
+          <a class="replay" href="./arcade/"><span>Play the Arcade</span><i aria-hidden="true">↗</i></a>
+        </div>
+      </div>
+      <p class="credit">Showcase framework by <a href="https://github.com/NachoTorresRD/interactive-product-showcase" target="_blank" rel="noreferrer">Nacho Torres</a></p>
+    </section>
+  </main>
+
+  <div class="hotspots" id="hotspots" aria-label="Cartridge annotations">
+    <button type="button" class="hotspot" data-hotspot="memory" aria-label="Game Runtime" aria-expanded="false" aria-controls="runtime-tip" hidden><i aria-hidden="true"></i><span id="runtime-tip"><b>Game Runtime</b><small>The runtime loads the game code and applies its rules.</small></span></button>
+    <button type="button" class="hotspot" data-hotspot="board" aria-label="Game Assets" aria-expanded="false" aria-controls="assets-tip" hidden><i aria-hidden="true"></i><span id="assets-tip"><b>Game Assets</b><small>Art, sound, and level data supply the game world.</small></span></button>
+    <button type="button" class="hotspot" data-hotspot="front" aria-label="Cartridge Metadata" aria-expanded="false" aria-controls="metadata-tip" hidden><i aria-hidden="true"></i><span id="metadata-tip"><b>Cartridge Metadata</b><small>The release records its version and SHA-256 content hash.</small></span></button>
+    <button type="button" class="hotspot" data-hotspot="connector" aria-label="Token Association" aria-expanded="false" aria-controls="token-tip" hidden><i aria-hidden="true"></i><span id="token-tip"><b>Token Association</b><small>A published game can reference a Solana mint.</small></span></button>
+  </div>
+
+  <div class="zoom-control" role="group" aria-label="Camera zoom controls">
+    <button id="zoom-out" type="button" aria-label="Zoom out">−</button><output id="zoom-value" aria-label="Zoom">100%</output><button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+  </div>
+  <dialog class="feature-dialog" id="feature-dialog" aria-labelledby="feature-title" aria-describedby="feature-description">
+    <h2 id="feature-title"></h2>
+    <p id="feature-description"></p>
+    <form method="dialog"><button type="submit" autofocus>Close</button></form>
+  </dialog>
+  <div class="progress" aria-hidden="true"><i id="progress-fill"></i></div>
+  <p class="sr-only" id="interaction-status" role="status" aria-live="polite"></p>
+  <p class="no-script" id="webgl-note" hidden>The 3D view requires WebGL. You can still read the cartridge story.</p>
+  <noscript><p class="no-script">Enable JavaScript to view the cartridge in 3D.</p></noscript>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

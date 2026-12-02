@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#30312a">
+  <meta name="description" content="Select a CARTRIDGE program and play on the CRG–01 handheld.">
+  <title>Arcade — CARTRIDGE</title>
+  <link rel="icon" type="image/svg+xml" href="../genesis/mark.svg">
+  <link rel="stylesheet" href="./arcade.css">
+</head>
+<body data-view="3d" data-game="off" data-slot="empty">
+  <main class="arcade" id="playfield" aria-label="CARTRIDGE Arcade" tabindex="-1">
+    <canvas id="console-canvas" aria-label="Interactive CRG–01 handheld and cartridge rack"></canvas>
+    <div id="cart-labels" class="cart-labels" aria-label="Program cartridges"></div>
+
+    <section id="lcd-frame" class="fallback" aria-label="LCD view" hidden>
+      <div class="fallback-tray" id="fallback-tray" aria-label="Program cartridges"></div>
+      <div class="fallback-console">
+        <div class="fallback-device"><span>CARTRIDGE</span><span>CRG–01</span></div>
+        <canvas id="lcd" width="320" height="180" aria-label="Arcade game display"></canvas>
+        <div class="fallback-controls">
+          <div class="fallback-dpad" aria-label="Direction">
+            <button type="button" data-control="up" aria-label="Up">↑</button>
+            <button type="button" data-control="left" aria-label="Left">←</button>
+            <button type="button" data-control="right" aria-label="Right">→</button>
+            <button type="button" data-control="down" aria-label="Down">↓</button>
+          </div>
+          <div class="fallback-aux">
+            <button type="button" data-control="power">Power</button>
+            <button type="button" data-control="select">Select</button>
+            <button type="button" data-control="start">Start</button>
+          </div>
+          <div class="fallback-actions">
+            <button type="button" data-control="b" aria-label="B, boost">B</button>
+            <button type="button" data-control="a" aria-label="A, jump">A</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <header class="masthead">
+      <a class="brand" href="../" aria-label="CARTRIDGE home">
+        <img class="brand-mark" src="../genesis/mark.svg" alt="">
+        <span class="brand-name">CARTRIDGE</span>
+        <span class="brand-category">Arcade</span>
+      </a>
+      <div class="utilities">
+        <button type="button" class="icon-button" id="mute" aria-label="Mute audio" aria-pressed="false" title="Mute audio">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/><path class="sound-waves" d="M15 8a5.8 5.8 0 0 1 0 8m2.7-10.6a9.3 9.3 0 0 1 0 13.2" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/><path class="sound-off" d="m16 9 5 6m0-6-5 6" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" class="icon-button" id="reset-view" aria-label="Reset camera" title="Reset camera">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9a7.5 7.5 0 1 1 .2 6.3M5 9V4.8M5 9h4.5" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
+        </button>
+        <details class="guide">
+          <summary class="text-button">Controls <span aria-hidden="true">↗</span></summary>
+          <div class="guide-card">
+            <dl>
+              <div><dt>Browse cartridges</dt><dd id="guide-browse">Select a cartridge on either side</dd></div>
+              <div><dt>Select cartridge</dt><dd>Click or 1–6</dd></div>
+              <div><dt>Eject</dt><dd>Click loaded cartridge or E</dd></div>
+              <div><dt id="guide-movement">Move / duck</dt><dd>D-pad / arrows / WASD</dd></div>
+              <div><dt id="guide-actions">Jump / boost</dt><dd>A / Space · B / Z</dd></div>
+              <div><dt>Start / pause</dt><dd>Start / Enter</dd></div>
+              <div><dt>Exit from pause</dt><dd>Select / C</dd></div>
+              <div><dt>Power</dt><dd>Top switch / O</dd></div>
+            </dl>
+            <label class="volume-setting"><span>Volume</span><input type="range" id="volume" min="0" max="100" value="35"><output id="volume-readout" for="volume">35%</output></label>
+            <div class="guide-links">
+              <button type="button" id="view-mode">LCD view</button>
+              <button type="button" id="open-shelf">My cartridges</button>
+              <a href="../studio/">Studio</a>
+              <a href="../licenses/interactive-game-boy.txt">Source license</a>
+            </div>
+          </div>
+        </details>
+      </div>
+    </header>
+
+    <footer class="deck-footer">
+      <p class="gestures"><span class="mouse-gesture">Drag to rotate <span>·</span> Scroll to zoom</span><span class="touch-gesture">Drag to rotate <span>·</span> Pinch to zoom</span></p>
+      <div class="rack-controls" id="rack-controls" role="group" aria-label="Cartridge rack" hidden>
+        <button type="button" class="text-button" id="rack-previous" aria-label="Previous cartridge">‹</button>
+        <output id="rack-position" aria-live="polite"></output>
+        <button type="button" class="text-button" id="rack-next" aria-label="Next cartridge">›</button>
+      </div>
+      <div class="signal" role="status" aria-live="polite">
+        <span class="signal-light" aria-hidden="true"></span>
+        <span class="signal-text"><strong id="program-state">Standby</strong><span id="play-label">Select a cartridge</span></span>
+      </div>
+      <button type="button" id="eject" class="text-button eject" hidden>Eject <span aria-hidden="true">↑</span></button>
+    </footer>
+
+    <dialog class="arcade-shelf" id="arcade-shelf" aria-labelledby="shelf-title">
+      <div class="shelf-head">
+        <h2 id="shelf-title">My cartridges</h2>
+        <form method="dialog"><button aria-label="Close">×</button></form>
+      </div>
+      <div id="shelf-list"></div>
+      <p id="shelf-message" role="status"></p>
+      <div class="shelf-links">
+        <a class="shelf-studio" href="../studio/">Open Studio <span aria-hidden="true">↗</span></a>
+        <a class="shelf-studio" href="../library/#results-heading">Community cartridges <span aria-hidden="true">↗</span></a>
+      </div>
+    </dialog>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

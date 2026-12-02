@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Inspect and disassemble the original CARTRIDGE GENESIS 0000 in 3D." />
+  <title>GENESIS 0000 — CARTRIDGE</title>
+  <link rel="icon" type="image/svg+xml" href="./mark.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <svg class="symbol-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-assembled" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5M12 12v9"/></symbol>
+    <symbol id="icon-exploded" viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3ZM3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"/></symbol>
+    <symbol id="icon-transparent" viewBox="0 0 24 24"><path d="M5 4h14l2 2v12l-2 2H5l-2-2V6l2-2Z M3 12h18m-9-8v16"/><path d="M9 9h6v6H9z"/></symbol>
+    <symbol id="icon-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="icon-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 7m-2-7V5m0 5h5"/></symbol>
+  </svg>
+
+  <header class="masthead">
+    <div class="wordmark">
+      <svg width="25" height="24" viewBox="0 0 35 33" aria-hidden="true"><path d="M0 6 6 0h29v7H9l-2 2v15l2 2h26v7H6l-6-6zM16 13h19v7H16z" fill="currentColor" /></svg>
+      <span>CARTRIDGE</span>
+    </div>
+    <span class="masthead-label">Model preview</span>
+  </header>
+
+  <main class="review" aria-labelledby="specimen-title">
+    <section class="introduction">
+      <h1 id="specimen-title">GENESIS <span>0000</span></h1>
+      <p>Program cartridge</p>
+    </section>
+
+    <section class="viewport" aria-label="Interactive 3D model">
+      <div class="stage" id="stage" data-mode="assembled" data-render="loading">
+        <canvas id="cartridge-canvas" tabindex="0" aria-label="Rotate the GENESIS cartridge" aria-describedby="model-instructions"></canvas>
+        <div class="frame-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="view-label" id="view-label">3/4 View</div>
+        <div class="markers" id="part-markers" aria-label="Component markers"></div>
+        <p class="viewer-message" id="viewer-message" role="status">Preparing the 3D model…</p>
+        <div class="viewer-hint" aria-hidden="true">
+          <span>Drag to rotate</span><span class="scroll-hint">Scroll to zoom</span><span class="pinch-hint">Pinch to zoom</span>
+        </div>
+        <span class="sr-only" id="model-instructions">Drag or use the arrow keys to rotate. Use the wheel, pinch, or press plus and minus to zoom. Press Home to reset the camera.</span>
+        <noscript><style>#viewer-message { display: none; }</style><p class="viewer-message">Enable JavaScript to view the 3D model.</p></noscript>
+      </div>
+
+      <div class="toolbar">
+        <div class="camera-controls" role="group" aria-label="Camera angle">
+          <button type="button" data-camera="quarter" aria-label="3/4 view" aria-pressed="true" disabled>3/4</button>
+          <button type="button" data-camera="front" aria-pressed="false" disabled>Front</button>
+          <button type="button" data-camera="side" aria-pressed="false" disabled>Side</button>
+          <button type="button" data-camera="back" aria-pressed="false" disabled>Back</button>
+        </div>
+        <div class="zoom-controls" role="group" aria-label="Zoom and reset">
+          <button type="button" data-action="zoom-out" aria-label="Zoom out" title="Zoom out" disabled><svg class="icon" aria-hidden="true"><use href="#icon-minus" /></svg></button>
+          <output id="zoom-level" aria-label="Zoom">100%</output>
+          <button type="button" data-action="zoom-in" aria-label="Zoom in" title="Zoom in" disabled><svg class="icon" aria-hidden="true"><use href="#icon-plus" /></svg></button>
+          <button type="button" class="reset" data-action="reset" aria-label="Reset camera" title="Reset camera" disabled><svg class="icon" aria-hidden="true"><use href="#icon-reset" /></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="assembly" aria-labelledby="assembly-title">
+      <h2 class="section-label" id="assembly-title">Assembly</h2>
+      <div class="modes" role="group" aria-label="Assembly mode">
+        <button type="button" data-mode="assembled" aria-pressed="true" disabled>
+          <svg class="icon" aria-hidden="true"><use href="#icon-assembled" /></svg><span>Assembled</span>
+        </button>
+        <button type="button" data-mode="exploded" aria-pressed="false" disabled>
+          <svg class="icon" aria-hidden="true"><use href="#icon-exploded" /></svg><span>Exploded</span>
+        </button>
+        <button type="button" data-mode="transparent" aria-pressed="false" disabled>
+          <svg class="icon" aria-hidden="true"><use href="#icon-transparent" /></svg><span>Transparent</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="components" aria-labelledby="components-title">
+      <h2 class="section-label" id="components-title">Components</h2>
+      <ol id="component-list"></ol>
+    </section>
+  </main>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e9e4da">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Prepare the token for your game cartridge and review the Solana Mainnet transaction.">
+  <title>Launch your cartridge — CARTRIDGE</title>
+  <link rel="icon" href="/genesis/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/studio/workstation.css">
+  <link rel="stylesheet" href="/launch/release.css">
+</head>
+<body class="workstation launch-page">
+  <a class="skip-link" href="#release-workspace">Skip to launch workspace</a>
+  <div class="paper-noise" aria-hidden="true"></div>
+  <!-- site-header -->
+  <main class="workstation-main launch-main" id="release-workspace">
+    <div class="workstation-heading launch-heading">
+      <div>
+        <h1>Launch your <em>cartridge.</em></h1>
+        <p>One final step. Bring your game into the world.</p>
+      </div>
+      <ol class="studio-steps workflow" aria-label="Studio workflow">
+        <li><span>01</span> Build</li>
+        <li><span>02</span> Playtest</li>
+        <li><span>03</span> Press</li>
+        <li id="launch-step" aria-current="step"><span>04</span> Launch</li>
+        <li id="publish-step"><span>05</span> Publish</li>
+      </ol>
+    </div>
+
+    <div class="launch-grid">
+      <section class="launch-editor" aria-labelledby="token-title">
+        <div class="station-head">
+          <h2 id="token-title">Token details</h2>
+          <span id="release-state" class="launch-label">No release selected</span>
+        </div>
+        <div id="packet-message" class="launch-empty">
+          <p>Choose a pressed cartridge in Studio, or reopen a saved release.</p>
+          <a class="replay" href="/studio/"><span>Open Studio</span><i aria-hidden="true">↗</i></a>
+        </div>
+        <div id="properties">
+          <form id="token-form" hidden>
+            <fieldset id="token-fields">
+              <div class="field-row name-row">
+                <label class="field"><span>Token name</span><input name="name" maxlength="32" required></label>
+                <label class="field"><span>Token symbol</span><input name="symbol" maxlength="10" pattern="[A-Za-z0-9]{1,10}" required></label>
+              </div>
+              <label class="field"><span>Description</span><textarea name="description" maxlength="500" rows="3"></textarea></label>
+              <fieldset class="cover-field">
+                <legend>Token image</legend>
+                <div class="launch-upload">
+                  <img id="token-image" alt="Token image">
+                  <div class="file-line">
+                    <button class="text-action" id="choose-image" type="button">Upload image <span aria-hidden="true">↑</span></button>
+                    <button class="text-action" id="reset-image" type="button" hidden>Use cover</button>
+                  </div>
+                </div>
+                <input id="image-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+              </fieldset>
+              <div class="field-row">
+                <label class="field"><span>Website</span><input name="website" type="url" maxlength="250" placeholder="https://"></label>
+                <label class="field"><span>X / Twitter</span><input name="twitter" type="url" maxlength="250" placeholder="https://x.com/"></label>
+              </div>
+              <label class="field buy-field">
+                <span>Optional initial buy</span>
+                <span class="unit-input"><input name="initialBuy" inputmode="decimal" maxlength="17" value="0" aria-describedby="buy-hint"><b>SOL</b></span>
+              </label>
+              <p class="plain-note" id="buy-hint">The default is 0 SOL. Enter an amount to include a buy.</p>
+            </fieldset>
+          </form>
+        </div>
+        <section class="recovery" aria-labelledby="recovery-title">
+          <div class="station-head">
+            <h2 id="recovery-title">My releases</h2>
+            <button class="text-action" type="button" id="find-releases">Find saved releases <span aria-hidden="true">↗</span></button>
+          </div>
+          <div id="saved-releases"></div>
+        </section>
+      </section>
+
+      <section class="launch-preview" aria-labelledby="cartridge-heading">
+        <div class="station-head"><h2 id="cartridge-heading">Cartridge preview</h2></div>
+        <figure class="hardware launch-hardware" id="launch-art" hidden></figure>
+        <p id="empty-art" class="launch-empty plain-note">Choose a pressed cartridge to see its cover and case.</p>
+        <div class="launch-specs">
+          <section aria-labelledby="checks-heading">
+            <div class="station-head"><h2 id="checks-heading">Release checks</h2></div>
+            <dl class="manifest launch-facts">
+              <div><dt>Network</dt><dd id="network-status">Checking Solana Mainnet…</dd></div>
+              <div><dt>Storage</dt><dd id="storage-status">Checking storage…</dd></div>
+              <div><dt>File</dt><dd id="file-status">No cartridge loaded</dd></div>
+              <div><dt>Wallet</dt><dd id="wallet-status">Disconnected</dd></div>
+            </dl>
+            <p class="plain-note">Issued via Pump on Solana Mainnet. <a href="https://pump.fun/docs/fees" target="_blank" rel="noopener noreferrer">Pump fee schedule ↗</a></p>
+            <a class="text-action transaction-ref" id="transaction-link" target="_blank" rel="noopener noreferrer" hidden>View Mainnet transaction ↗</a>
+          </section>
+          <section aria-labelledby="fees-heading">
+            <div class="station-head"><h2 id="fees-heading">Launch fees</h2></div>
+            <dl class="manifest launch-facts">
+              <div class="launch-total"><dt>Estimated debit</dt><dd id="total-fee">Awaiting quote</dd></div>
+              <div><dt>Pump creation</dt><dd id="platform-fee">Awaiting quote</dd></div>
+              <div><dt>Network fee</dt><dd id="network-fee">Awaiting quote</dd></div>
+              <div><dt>Account costs</dt><dd id="deposit-fee">Awaiting quote</dd></div>
+              <div><dt>Initial buy</dt><dd id="buy-fee">0 SOL</dd></div>
+            </dl>
+            <p class="plain-note" id="quote-note">Connect a wallet and review the transaction for a quote.</p>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="action-bar">
+    <div class="action-inner">
+      <div class="action-summary">
+        <div id="issue-confirm" class="transaction-review" hidden><p id="confirm-text"></p></div>
+        <p class="work-status" id="release-message" role="status" aria-live="polite"></p>
+      </div>
+      <div class="actions" id="release-actions">
+          <button class="replay" type="button" id="save-online" hidden>Save cartridge file</button>
+          <button class="replay" type="button" id="discard-quote" hidden>Reset unsigned quote</button>
+          <button class="replay" type="button" id="check-chain" hidden>Check Mainnet status</button>
+          <button class="replay" type="button" id="resend-token" hidden>Resend signed transaction</button>
+          <button class="replay replay--primary" type="button" id="wallet-button"><span>Connect wallet</span><i aria-hidden="true">↗</i></button>
+          <button class="replay replay--primary" type="button" id="prepare-token" hidden><span>Review transaction</span><i aria-hidden="true">↗</i></button>
+          <button class="replay replay--primary" type="button" id="sign-token" hidden><span>Confirm &amp; launch</span><i aria-hidden="true">↗</i></button>
+          <button class="replay replay--primary" type="button" id="publish-token" hidden><span>Publish cartridge</span><i aria-hidden="true">↗</i></button>
+          <a class="replay replay--primary" id="view-success" hidden><span>View cartridge</span><i aria-hidden="true">↗</i></a>
+      </div>
+    </div>
+  </footer>
+  <dialog class="workstation-dialog wallet-sheet" id="wallet-dialog" aria-labelledby="wallet-title">
+    <div class="dialog-head">
+      <h2 id="wallet-title">Connect wallet</h2>
+      <form method="dialog"><button class="header-icon close" aria-label="Close">×</button></form>
+    </div>
+    <p class="plain-note">Choose a Solana wallet for publishing and launch approval.</p>
+    <div class="wallet-list" id="wallet-list"></div>
+    <p class="work-status" id="wallet-message" role="status"></p>
+    <div class="file-line wallet-help">
+      <a class="text-action" href="https://phantom.com/download" target="_blank" rel="noopener noreferrer">Get Phantom ↗</a>
+      <a class="text-action" href="https://solflare.com/download" target="_blank" rel="noopener noreferrer">Get Solflare ↗</a>
+    </div>
+  </dialog>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

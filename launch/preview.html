@@ -1,0 +1,22 @@
+<div id="cartridge-stage">
+  <img id="proof" alt="">
+  <canvas id="cartridge-model" tabindex="0" aria-label="Interactive 3D cartridge" aria-describedby="model-instructions" hidden></canvas>
+</div>
+<figcaption>
+  <div class="hardware-caption">
+    <div>
+      <h3 data-preview-title></h3>
+      <p><span id="proof-serial"></span><span data-preview-version></span><span data-preview-finish></span></p>
+    </div>
+    <div class="model-controls" aria-label="Cartridge camera" hidden>
+      <button class="header-icon" data-view-reset type="button" title="Reset cartridge view" aria-label="Reset cartridge view">↺</button>
+      <button class="header-icon" data-view-out type="button" title="Zoom out" aria-label="Zoom out">−</button>
+      <output id="model-zoom" aria-label="Camera zoom">100%</output>
+      <button class="header-icon" data-view-in type="button" title="Zoom in" aria-label="Zoom in">+</button>
+    </div>
+  </div>
+  <div class="hardware-tools" data-view-caption hidden>
+    <p id="model-instructions">Drag or use arrow keys to rotate. Scroll or pinch to zoom.</p>
+    <span id="model-angle">3/4 View</span>
+  </div>
+</figcaption>

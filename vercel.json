@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist-home",
+  "regions": ["sin1"],
+  "rewrites": [
+    {
+      "source": "/api/phase5/:phase5Path*",
+      "destination": "/api/cartridge-release?phase5Route=:phase5Path*"
+    },
+    {
+      "source": "/cartridge/:id(genesis|frontier|orbit|overdrive|below-zero|breakpoint|relay-run|cinder-signal|orbit-defender|pixel-frontier|[a-fA-F0-9-]{36})",
+      "destination": "/cartridge/index.html"
+    },
+    {
+      "source": "/cartridge/:id(genesis|frontier|orbit|overdrive|below-zero|breakpoint|relay-run|cinder-signal|orbit-defender|pixel-frontier|[a-fA-F0-9-]{36})/",
+      "destination": "/cartridge/index.html"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e9e4da">
+  <meta name="description" content="Play GENESIS, try CARTRIDGE LAB samples, and browse games published by creators.">
+  <title>Cartridge Library — CARTRIDGE</title>
+  <link rel="icon" href="/genesis/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/catalog/surface.css">
+</head>
+<body class="registry">
+  <a class="skip-link" href="#page-content">Skip to content</a>
+  <div class="paper-noise" aria-hidden="true"></div>
+  <!-- site-header:library -->
+  <main class="registry-main library-page" id="page-content">
+    <div class="registry-heading">
+      <h1>Cartridge <em>Library.</em></h1>
+      <p>Play original games and explore cartridges published by their creators.</p>
+    </div>
+    <article class="featured-cartridge" id="official-cartridge" aria-labelledby="genesis-title">
+      <figure class="catalog-visual" id="genesis-model" aria-label="GENESIS 0000 cartridge preview"></figure>
+      <div class="featured-information">
+        <p class="registry-label"><i aria-hidden="true"></i> Official cartridge</p>
+        <h2 id="genesis-title">GENESIS</h2>
+        <p id="genesis-description">Run through the service tunnels of a dormant machine and jump across broken circuits.</p>
+        <dl class="registry-facts featured-facts">
+          <div><dt>Game type</dt><dd id="genesis-type">Endless Runner</dd></div>
+          <div><dt>Creator</dt><dd>CARTRIDGE</dd></div>
+          <div><dt>Version</dt><dd id="genesis-version">1.0.0</dd></div>
+          <div><dt>Project token</dt><dd id="genesis-token">Unreleased</dd></div>
+        </dl>
+        <div class="registry-actions">
+          <a class="replay replay--primary" href="/arcade/?program=genesis">Play game <i aria-hidden="true">↗</i></a>
+          <a class="replay" href="/cartridge/genesis">View cartridge <i aria-hidden="true">↗</i></a>
+        </div>
+      </div>
+    </article>
+
+    <section class="official-collection" aria-labelledby="official-heading">
+      <header class="registry-section-heading"><h2 id="official-heading">Official Cartridges.</h2></header>
+      <ul class="catalog-grid" id="official-lineup"></ul>
+    </section>
+
+    <section class="catalog-results" aria-labelledby="results-heading">
+      <header class="registry-section-heading community-heading">
+        <h2 id="results-heading">Community <em>Cartridges.</em></h2>
+        <p>Built by creators. Played by everyone.</p>
+      </header>
+      <form class="catalog-controls" id="catalog-filters" role="search" aria-label="Filter community cartridges">
+        <label class="filter-field"><span>Find a cartridge</span><input id="catalog-search" name="q" type="search" placeholder="Game, creator, or mint" maxlength="80" autocomplete="off"></label>
+        <label class="filter-field"><span>Game type</span><select id="catalog-type" name="type">
+          <option value="">All game types</option>
+          <option value="runner">Endless Runner</option>
+          <option value="platformer">Platformer</option>
+          <option value="shooter">Space Shooter</option>
+          <option value="racing">Racing</option>
+          <option value="dungeon">Dungeon Explorer</option>
+          <option value="brick">Brick Breaker</option>
+        </select></label>
+        <label class="filter-field"><span>Published</span><select id="catalog-days" name="days">
+          <option value="">All time</option>
+          <option value="7">Past 7 days</option>
+          <option value="30">Past 30 days</option>
+          <option value="90">Past 90 days</option>
+        </select></label>
+        <label class="filter-field"><span>Release order</span><select id="catalog-sort" name="sort">
+          <option value="newest">Newest first</option><option value="oldest">Oldest first</option>
+        </select></label>
+      </form>
+      <ul class="catalog-grid sample-grid" id="sample-results" aria-label="Sample cartridges"></ul>
+      <div class="published-catalog">
+        <p id="catalog-status" class="catalog-status" role="status">Loading published cartridges…</p>
+        <ul class="catalog-grid" id="catalog-results" aria-label="Published cartridges" aria-busy="true"></ul>
+        <div class="catalog-empty" id="catalog-empty" hidden>
+          <div>
+            <h3>Publish your own cartridge.</h3>
+            <p>Build a game in Studio and add it to the community collection.</p>
+          </div>
+          <a class="replay replay--primary" href="/studio/"><span>Create a cartridge</span><i aria-hidden="true">↗</i></a>
+        </div>
+        <button class="replay catalog-button" id="catalog-retry" type="button" hidden>Try again</button>
+        <nav class="catalog-pagination" id="catalog-pagination" aria-label="Results pages" hidden>
+          <button class="replay catalog-button" id="prev-page" type="button">Previous</button>
+          <span id="page-label"></span>
+          <button class="replay catalog-button" id="next-page" type="button">Next</button>
+        </nav>
+      </div>
+    </section>
+
+    <template id="cartridge-item">
+      <li>
+        <article class="catalog-item">
+          <a class="item-cover" data-item="coverLink"><img alt="" loading="lazy" decoding="async"></a>
+          <div class="item-copy">
+            <p class="registry-label"><i aria-hidden="true"></i><span data-item="label">Published</span><time data-item="date"></time></p>
+            <h3 data-item="title"></h3>
+            <dl class="registry-facts">
+              <div><dt>Cartridge</dt><dd data-item="serial"></dd></div>
+              <div><dt>Game type</dt><dd data-item="type"></dd></div>
+              <div><dt>Creator</dt><dd><a data-item="creator" target="_blank" rel="noopener noreferrer"></a></dd></div>
+              <div><dt>Version</dt><dd data-item="version"></dd></div>
+              <div><dt data-item="release-label">Token</dt><dd><a data-item="mint" target="_blank" rel="noopener noreferrer"></a></dd></div>
+            </dl>
+            <div class="registry-actions">
+              <a class="replay replay--primary" data-item="play">Play game <i aria-hidden="true">↗</i></a>
+              <a class="replay" data-item="view">View cartridge <i aria-hidden="true">↗</i></a>
+            </div>
+          </div>
+        </article>
+      </li>
+    </template>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
