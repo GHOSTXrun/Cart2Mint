@@ -76,7 +76,7 @@ function actions(title, href, mint) {
   });
   const share = new URL('https://x.com/intent/tweet');
   share.searchParams.set('url', new URL(detailLink(id), location.origin).href);
-  share.searchParams.set('text', 'Play ' + title + ' on CARTRIDGE.');
+  share.searchParams.set('text', 'Play ' + title + ' on Cart2Mint.');
   find('share-game').href = share;
 
   const copy = find('copy-ca');
@@ -99,7 +99,7 @@ function heading({ title, description, label }) {
   find('detail-intro').textContent = description;
   find('detail-label').textContent = label;
   find('detail-label').hidden = false;
-  document.title = title + ' — CARTRIDGE';
+  document.title = title + ' — Cart2Mint';
 }
 
 function renderOfficial() {
@@ -116,7 +116,7 @@ function renderOfficial() {
   });
   find('association-note').textContent = mint
     ? 'This address is configured for the CARTRIDGE project. GENESIS runs as a built-in Arcade game.'
-    : 'An official CARTRIDGE game available to play in the Arcade.';
+    : 'An official Cart2Mint game available to play in the Arcade.';
   addVersion(version);
   actions(title, officialPlayLink(id), mint);
   find('detail-content').hidden = false;
