@@ -21,15 +21,20 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build -- --base /
+        env:
+          VERCEL_ENV: production
       - name: Verify built pages and release API
         run: |
           npm run preview > "$RUNNER_TEMP/cart2mint-preview.log" 2>&1 &
           trap 'cat "$RUNNER_TEMP/cart2mint-preview.log"' EXIT
           origin=http://127.0.0.1:46345
           curl --fail --silent --show-error --retry 12 --retry-connrefused --retry-delay 1 "$origin/" > /dev/null
-          for route in arcade studio library launch cartridge/genesis; do
+          for route in arcade studio library docs genesis launch launch/success cartridge/genesis cartridge/orbit-defender; do
             curl --fail --silent --show-error --location "$origin/$route" > /dev/null
           done
+          grep -q "Disallow: /api/" dist-home/robots.txt
+          if grep -q 'name="robots" content="noindex' dist-home/index.html; then exit 1; fi
+          grep -q 'name="robots" content="noindex' dist-home/launch/index.html
           html=$(curl --fail --silent --show-error "$origin/cartridge/genesis")
           bundle=$(printf '%s' "$html" | sed -nE 's/.*src="(\/assets\/[^"]+\.js)".*/\1/p' | head -n 1)
           test -n "$bundle"
