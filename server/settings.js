@@ -23,7 +23,7 @@ export function getSettings(env = process.env, root = process.cwd()) {
   const sessionSecret = env.CARTRIDGE_SESSION_SECRET || (!online ? randomBytes(32).toString('hex') : '');
   if (sessionSecret.length < 32) throw new Error('Set a CARTRIDGE session secret of at least 32 characters.');
   if (online && !appOrigin) throw new Error('Set CARTRIDGE_APP_ORIGIN for the online wallet session.');
-  const enableMainnet = env.CARTRIDGE_ENABLE_MAINNET_LAUNCH === '1';
+  const enableMainnet = env.CARTRIDGE_ENABLE_MAINNET_LAUNCH?.trim() === '1';
   const rpcUrl = env.CARTRIDGE_SOLANA_RPC_URL || defaultRpc;
   if (new URL(rpcUrl).protocol !== 'https:') throw new Error('Mainnet RPC must use HTTPS.');
   return {
