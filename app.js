@@ -108,7 +108,7 @@ import { editions, project } from "./project.js";
       }
     }, listen);
   } else {
-    contractControl.setAttribute("aria-label", `${project.ticker} contract address. Unreleased.`);
+    contractControl.setAttribute("aria-label", `${project.ticker} contract address to be announced`);
   }
 
   const editionId = document.querySelector("#edition-id");
