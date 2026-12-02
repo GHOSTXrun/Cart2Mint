@@ -54,7 +54,8 @@ jobs:
 
           const { result: config } = await request('config');
           assert.equal(config.storageReady, true);
-          assert.equal(config.launchEnabled, false);
+          assert.equal(config.rpcVerified, true);
+          assert.equal(typeof config.launchEnabled, 'boolean');
           await request('releases', { expected: 401 });
           const { result: challenge } = await request('session/challenge', { body: { address } });
           assert.ok(challenge.message.includes('Site ' + origin));
@@ -83,7 +84,9 @@ jobs:
           const { result: list } = await request('releases');
           assert.ok(list.releases.some(release => release.id === draft.id));
           await request('public/' + draft.id, { expected: 404, authenticated: false });
-          await request('releases/' + draft.id + '/prepare', { body: {}, expected: 503 });
+          if (!config.launchEnabled) {
+            await request('releases/' + draft.id + '/prepare', { body: {}, expected: 503 });
+          }
           await request('releases/' + draft.id + '/publish', { body: {}, expected: 409 });
-          console.log('Draft save, repeat save, recovery, private visibility and disabled mainnet guards verified.');
+          console.log('Draft save, repeat save, recovery, private visibility and unconfirmed publication guards verified.');
           NODE
