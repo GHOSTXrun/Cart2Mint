@@ -1,4 +1,4 @@
-name: Deploy frontend to GitHub Pages
+name: Redirect legacy GitHub Pages links
 
 on:
   push:
@@ -21,19 +21,37 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: npm
       - uses: actions/configure-pages@v5
-        id: pages
-      - run: npm ci
-      - run: npm run build -- --base "${PAGES_BASE_PATH%/}/"
-        env:
-          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - name: Generate legacy link redirects
+        shell: bash
+        run: |
+          mkdir -p public
+          touch public/.nojekyll
+          cat > public/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <meta name="robots" content="noindex">
+          <title>Cart2Mint</title>
+          <script>
+            const target = new URL('https://cart2-mint.vercel.app/');
+            const path = location.pathname.replace(/^\/Cart2Mint(?=\/|$)/i, '');
+            target.pathname = path.replace(/\/index\.html$/, '/') || '/';
+            target.search = location.search;
+            target.hash = location.hash;
+            location.replace(target.href);
+          </script>
+          <p>Cart2Mint has moved. <a href="https://cart2-mint.vercel.app/">Open Cart2Mint</a>.</p>
+          </html>
+          HTML
+          cp public/index.html public/404.html
+          for route in arcade studio library docs genesis launch launch/success cartridge; do
+            mkdir -p "public/$route"
+            cp public/index.html "public/$route/index.html"
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist-home
+          path: public
       - uses: actions/deploy-pages@v4
         id: deployment
